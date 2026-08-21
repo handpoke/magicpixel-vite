@@ -6,6 +6,13 @@ assets into your project — **no second terminal required**.
 Edit a sprite in MagicPixel, hit save, and within ~2 seconds the new PNG is on
 disk and your browser hot-reloads.
 
+MagicPixel is an [AI pixel art generator](https://magicpixel.art) for game
+developers — generate new pixel art, reskin and remix the assets you already
+have, and finish them in a full browser editor, in the browser or from
+Claude/ChatGPT/Cursor over [MCP](https://magicpixel.art/guides/connect). This plugin wraps
+[`@magicpixelart/cli`](https://www.npmjs.com/package/@magicpixelart/cli) so the
+finished art lands in your Vite project automatically.
+
 ## Install
 
 ```bash
@@ -84,6 +91,14 @@ magicpixel({
 For CI / build-only flows where you don't want a watcher (e.g. `vite build` on
 your build server), the plugin already detects build mode and runs a single
 sync without spawning a watcher. Use `skipOnBuild: true` to skip even that.
+
+## More about MagicPixel
+
+- [AI pixel art generator](https://magicpixel.art) — generate new pixel art, and reskin or remix the assets you already have.
+- [Pixel art editor](https://magicpixel.art/pixel-art-editor) — palette remapping, components, pixel-accurate cleanup, and animation frames.
+- [Generating game sprites with AI](https://magicpixel.art/guides/generating-sprites) — the workflow for game-ready assets.
+- [Editing AI pixel art](https://magicpixel.art/guides/editing-ai-art) — cleaning up and iterating on generated sprites.
+- [Connect an AI agent over MCP](https://magicpixel.art/guides/connect) — Claude, ChatGPT, and Cursor.
 
 ## License
 

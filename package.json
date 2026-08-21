@@ -1,6 +1,6 @@
 {
   "name": "@magicpixelart/vite",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Vite plugin that auto-syncs MagicPixel pixel-art assets into your project — no second terminal required.",
   "type": "module",
   "main": "./dist/index.js",
@@ -11,11 +11,7 @@
       "import": "./dist/index.js"
     }
   },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",

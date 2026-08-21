@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+### Changed
+
+- **README positioning.** Lead with generation, reskins/variants, the full
+  browser editor, and MCP/CLI so the npm listing matches the site.
+
 ## 0.2.0
 
 ### Added
