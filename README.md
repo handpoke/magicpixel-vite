@@ -39,7 +39,7 @@ export default defineConfig({
 Run this once in your project root to authenticate and pick a MagicPixel project:
 
 ```bash
-npx magicpixel start
+npx @magicpixelart/cli start
 ```
 
 This creates `magicpixel.json` (committed) and `.magicpixel/credentials`
@@ -83,9 +83,9 @@ magicpixel({
 
 | Symptom                                                | Fix                                                    |
 | ------------------------------------------------------ | ------------------------------------------------------ |
-| `no magicpixel.json found in project root`             | `npx magicpixel start`                                 |
+| `no magicpixel.json found in project root`             | `npx @magicpixelart/cli start`                                 |
 | `@magicpixelart/cli is not installed in this project`  | `npm i -D @magicpixelart/cli` (or reinstall plugin)    |
-| `Your key looks invalid or rotated`                    | `npx magicpixel login` with a fresh key from Settings  |
+| `Your key looks invalid or rotated`                    | `npx @magicpixelart/cli login` with a fresh key from Settings  |
 | Assets aren't updating despite "Pulled N changes" logs | Check that imports resolve through the typed barrel    |
 
 For CI / build-only flows where you don't want a watcher (e.g. `vite build` on

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2
+
+### Fixed
+
+- User-facing commands now use `npx @magicpixelart/cli …` instead of
+  `npx magicpixel …`, which 404s because `magicpixel` is only the bin
+  name inside the published package.
+
 ## 0.2.1
 
 ### Changed

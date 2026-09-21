@@ -17,7 +17,7 @@
  *   });
  *
  * Pre-req:
- *   Run `npx magicpixel start` once to authenticate and create magicpixel.json.
+ *   Run `npx @magicpixelart/cli start` once to authenticate and create magicpixel.json.
  *   The plugin no-ops with a friendly hint if either is missing.
  */
 import type { Plugin, ResolvedConfig, ViteDevServer } from 'vite';
@@ -306,7 +306,7 @@ function spawnSync(
   if (!existsSync(resolve(cwd, 'magicpixel.json'))) {
     logger.warn(
       '[magicpixel] no magicpixel.json found in project root. ' +
-        'Run `npx magicpixel start` to authenticate and pick a project, ' +
+        'Run `npx @magicpixelart/cli start` to authenticate and pick a project, ' +
         'then restart Vite. Plugin is idle until then.',
     );
     return null;
@@ -346,7 +346,7 @@ function spawnSync(
       if (!sawAuthHint && /key looks invalid|API key rejected|not authenticated/i.test(line)) {
         sawAuthHint = true;
         logger.warn(`[magicpixel] ${line}`);
-        logger.warn('[magicpixel] hint: run `npx magicpixel doctor` for a full diagnosis.');
+        logger.warn('[magicpixel] hint: run `npx @magicpixelart/cli doctor` for a full diagnosis.');
         continue;
       }
       logger.log(`[magicpixel] ${line}`);
@@ -361,7 +361,7 @@ function spawnSync(
     // Quiet exit if we asked it to stop (SIGINT/SIGTERM during shutdown).
     if (signal === 'SIGINT' || signal === 'SIGTERM') return;
     if (mode === 'watch' && code !== 0 && code !== null) {
-      logger.warn(`[magicpixel] sync watcher exited with code ${code}. Run \`npx magicpixel doctor\` for a diagnosis.`);
+      logger.warn(`[magicpixel] sync watcher exited with code ${code}. Run \`npx @magicpixelart/cli doctor\` for a diagnosis.`);
     }
   });
 
