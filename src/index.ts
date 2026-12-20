@@ -283,6 +283,9 @@ async function maybeAutoUpdate(
 }
 
 
+/** `magicpixel sync --watch` exits with this code after 5 consecutive 401/403s. */
+const AUTH_GAVE_UP_EXIT_CODE = 2;
+
 interface SpawnResult {
   child: ChildProcess;
 }
@@ -360,7 +363,7 @@ function spawnSync(
   child.on('exit', (code, signal) => {
     // Quiet exit if we asked it to stop (SIGINT/SIGTERM during shutdown).
     if (signal === 'SIGINT' || signal === 'SIGTERM') return;
-    if (mode === 'watch' && code !== 0 && code !== null) {
+    if (mode === 'watch' && code !== 0 && code !== null && code !== AUTH_GAVE_UP_EXIT_CODE) {
       logger.warn(`[magicpixel] sync watcher exited with code ${code}. Run \`npx @magicpixelart/cli doctor\` for a diagnosis.`);
     }
   });
@@ -425,6 +428,15 @@ export function magicpixel(opts: MagicPixelPluginOptions = {}): Plugin {
         child.once('exit', (code, signal) => {
           if (stopped) return;
           if (signal === 'SIGINT' || signal === 'SIGTERM') return;
+          // Exit 2 = the CLI gave up after repeated auth failures (revoked or
+          // invalid key). Respawning would only fail the same way forever.
+          if (code === AUTH_GAVE_UP_EXIT_CODE) {
+            logger.warn(
+              '[magicpixel] sync stopped: your API key was rejected. ' +
+                'Run `npx @magicpixelart/cli login` with a fresh key from Settings → API Keys, then restart Vite.',
+            );
+            return;
+          }
           // Healthy session → reset backoff so transient crashes recover fast.
           if (Date.now() - startedAt > 30_000) respawnAttempt = 0;
           // Exponential backoff: 1s, 5s, 15s, 30s, then steady 60s.

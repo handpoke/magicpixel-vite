@@ -6,9 +6,9 @@ assets into your project — **no second terminal required**.
 Edit a sprite in MagicPixel, hit save, and within ~2 seconds the new PNG is on
 disk and your browser hot-reloads.
 
-MagicPixel is an [AI pixel art generator](https://magicpixel.art) for game
-developers — generate new pixel art, reskin and remix the assets you already
-have, and finish them in a full browser editor, in the browser or from
+MagicPixel is a pixel art studio for game developers: generate new pixel art,
+reskin and remix the assets you already have, animate sprites, add particle effects, and
+finish everything in a full browser editor, in the browser or from
 Claude/ChatGPT/Cursor over [MCP](https://magicpixel.art/guides/connect). This plugin wraps
 [`@magicpixelart/cli`](https://www.npmjs.com/package/@magicpixelart/cli) so the
 finished art lands in your Vite project automatically.
@@ -52,11 +52,19 @@ prints a friendly hint and gets out of the way.
   Vite process. The watcher polls the MagicPixel manifest every ~2s, downloads
   any changes, and writes them to `src/assets/magicpixel/` (or wherever
   `magicpixel.json` points). Vite's own file watcher picks up the changes and
-  triggers HMR.
+  triggers HMR. Sync is two-way: a PNG you change in that folder is uploaded
+  back to MagicPixel (set `"push": false` in `magicpixel.json` for pull-only).
 - **Build (`vite build`)**: runs a single blocking sync before the build starts
   so production output always includes the latest assets.
 - **Cleanup**: child process is killed on dev-server close, build end, or
   process exit. No orphaned watchers.
+- **CLI updates**: on dev-server start the plugin checks npm once a day and
+  installs a newer compatible `@magicpixelart/cli` with your package manager
+  (never in CI, never across a major version).
+
+Each sprite syncs as one flattened PNG. An animated sprite syncs as the frame
+it is showing in the editor; for the whole animation, use Export in the editor
+(sprite sheet, GIF, APNG, WebP or a zip of frames).
 
 ## What triggers a reload?
 
@@ -73,9 +81,10 @@ If the watcher has been idle for a few minutes it relaxes the poll from 2s to
 
 ```ts
 magicpixel({
-  intervalSec: 2,    // poll interval, seconds (min 2)
-  skipOnBuild: false, // skip the one-shot sync during `vite build`
-  verbose: false,     // print every CLI tick (debug only — noisy)
+  intervalSec: 2,      // poll interval, seconds (min 2)
+  skipOnBuild: false,  // skip the one-shot sync during `vite build`
+  verbose: false,      // print every CLI tick (debug only — noisy)
+  autoUpdate: 'minor', // 'minor' | 'patch' | false: auto-install newer CLI versions
 });
 ```
 
@@ -85,7 +94,8 @@ magicpixel({
 | ------------------------------------------------------ | ------------------------------------------------------ |
 | `no magicpixel.json found in project root`             | `npx @magicpixelart/cli start`                                 |
 | `@magicpixelart/cli is not installed in this project`  | `npm i -D @magicpixelart/cli` (or reinstall plugin)    |
-| `Your key looks invalid or rotated`                    | `npx @magicpixelart/cli login` with a fresh key from Settings  |
+| `Your key looks invalid or rotated` / `sync stopped`   | `npx @magicpixelart/cli login` with a fresh key from Settings → API Keys |
+| Anything else                                          | `npx @magicpixelart/cli doctor` prints a one-screen diagnosis |
 | Assets aren't updating despite "Pulled N changes" logs | Check that imports resolve through the typed barrel    |
 
 For CI / build-only flows where you don't want a watcher (e.g. `vite build` on
@@ -95,9 +105,11 @@ sync without spawning a watcher. Use `skipOnBuild: true` to skip even that.
 ## More about MagicPixel
 
 - [AI pixel art generator](https://magicpixel.art) — generate new pixel art, and reskin or remix the assets you already have.
+- [Sprite generator](https://magicpixel.art/sprite-generator) — game-ready sprites, then animate them: idle, walk, attack, or a move you describe.
 - [Pixel art editor](https://magicpixel.art/pixel-art-editor) — palette remapping, components, pixel-accurate cleanup, and animation frames.
-- [Generating game sprites with AI](https://magicpixel.art/guides/generating-sprites) — the workflow for game-ready assets.
+- [Pixel art particle effects](https://magicpixel.art/particles) — 200 ready-made effects, free with an account.
 - [Editing AI pixel art](https://magicpixel.art/guides/editing-ai-art) — cleaning up and iterating on generated sprites.
+- [Sync with your game](https://magicpixel.art/guides/sync) — the CLI this plugin runs, for Vite, Unity, Godot and GameMaker.
 - [Connect an AI agent over MCP](https://magicpixel.art/guides/connect) — Claude, ChatGPT, and Cursor.
 
 ## License

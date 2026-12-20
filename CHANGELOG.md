@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.3
+
+### Added
+
+- Vite 8 in the peer range, so `npm i -D @magicpixelart/vite` installs in a
+  Vite 8 project without a peer dependency error.
+
+### Changed
+
+- Depend on `@magicpixelart/cli@^0.6.8`, so fresh installs get the current
+  CLI instead of the 0.5 line.
+- The watcher is no longer restarted after the CLI gives up on a rejected API
+  key (exit code 2); the plugin says to run `npx @magicpixelart/cli login`
+  instead of retrying every minute.
+- README: two-way sync, `autoUpdate`, how animated sprites sync, current links.
+
 ## 0.2.2
 
 ### Fixed
