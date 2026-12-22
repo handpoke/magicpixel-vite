@@ -9,7 +9,7 @@ disk and your browser hot-reloads.
 MagicPixel is a pixel art studio for game developers: generate new pixel art,
 reskin and remix the assets you already have, animate sprites, add particle effects, and
 finish everything in a full browser editor, in the browser or from
-Claude/ChatGPT/Cursor over [MCP](https://magicpixel.art/guides/connect). This plugin wraps
+Claude/ChatGPT/Grok Build over [MCP](https://magicpixel.art/guides/connect). This plugin wraps
 [`@magicpixelart/cli`](https://www.npmjs.com/package/@magicpixelart/cli) so the
 finished art lands in your Vite project automatically.
 
@@ -110,7 +110,7 @@ sync without spawning a watcher. Use `skipOnBuild: true` to skip even that.
 - [Pixel art particle effects](https://magicpixel.art/particles) — 200 ready-made effects, free with an account.
 - [Editing AI pixel art](https://magicpixel.art/guides/editing-ai-art) — cleaning up and iterating on generated sprites.
 - [Sync with your game](https://magicpixel.art/guides/sync) — the CLI this plugin runs, for Vite, Unity, Godot and GameMaker.
-- [Connect an AI agent over MCP](https://magicpixel.art/guides/connect) — Claude, ChatGPT, and Cursor.
+- [Connect an AI agent over MCP](https://magicpixel.art/guides/connect) — Claude, ChatGPT, and Grok Build.
 
 ## License
 
